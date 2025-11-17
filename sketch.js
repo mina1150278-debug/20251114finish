@@ -85,6 +85,7 @@ class DynamicShape {
     show() {
         push();
         translate(this.x, this.y);
+        rotate(this.ang); 
         if (this.animationType == 1) scale(1, this.reductionRatio);
         if (this.animationType == 2) scale(this.reductionRatio, 1);
         fill(this.clr);
@@ -166,7 +167,7 @@ class DynamicShape {
     }
 }
 
-// 新增：左側固定選單（四項，字體 32px）
+// 新增：左側固定選單
 const leftMenu = document.createElement('aside');
 leftMenu.id = 'leftMenu';
 leftMenu.innerHTML = `
@@ -175,6 +176,8 @@ leftMenu.innerHTML = `
             <li id="menu-item-works">第一單元作品</li>
             <li id="menu-item-notes">第一單元講義</li>
             <li id="menu-item-quiz">第二單元測驗系統</li>
+            <li id="menu-item-midterm">期中考作品筆記</li>
+            <li id="menu-item-exam">測驗卷作品筆記</li>
             <li id="menu-item-home">回到首頁</li>
         </ul>
     </nav>
@@ -255,10 +258,14 @@ overlay.innerHTML = `
 `;
 document.body.appendChild(overlay);
 
-// 點擊處理：第一單元作品、講義、測驗系統 => 顯示 iframe（70% 寬，85% 高）
+// 點擊處理：選單項目 => 顯示 iframe（70% 寬，85% 高）
 const worksBtn = document.getElementById('menu-item-works');
 const notesBtn = document.getElementById('menu-item-notes');
 const quizBtn = document.getElementById('menu-item-quiz');
+
+const midtermBtn = document.getElementById('menu-item-midterm');
+const examBtn = document.getElementById('menu-item-exam');
+
 const iframeOverlay = document.getElementById('iframeOverlay');
 const contentIframe = document.getElementById('contentIframe');
 const closeBtn = document.getElementById('closeIframe');
@@ -278,13 +285,25 @@ quizBtn && quizBtn.addEventListener('click', () => {
   iframeOverlay.classList.add('visible');
 });
 
+// 期中考作品的點擊事件 (已更新連結)
+midtermBtn && midtermBtn.addEventListener('click', () => {
+  contentIframe.src = 'https://hackmd.io/@YPlb5MOlSYySCINSKemhhA/r1Ocb-ulbg'; 
+  iframeOverlay.classList.add('visible');
+});
+
+// ✨ 測驗卷作品的點擊事件 (已更新連結)
+examBtn && examBtn.addEventListener('click', () => {
+  contentIframe.src = 'https://hackmd.io/@YPlb5MOlSYySCINSKemhhA/rJXG7-Olbe';
+  iframeOverlay.classList.add('visible');
+});
+
 closeBtn && closeBtn.addEventListener('click', () => {
   iframeOverlay.classList.remove('visible');
   // 延遲清空 src，避免背景持續載入
   setTimeout(() => { contentIframe.src = 'about:blank'; }, 300);
 });
 
-// 可按需要為其他選單加入導向
+// 回到首頁
 document.getElementById('menu-item-home').addEventListener('click', () => {
     window.location.href = '/';
 });
